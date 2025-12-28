@@ -1,0 +1,14 @@
+# Frontend Development Dockerfile (with hot reload)
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install dependencies first (for caching)
+COPY package.json package-lock.json* ./
+RUN npm install
+
+# The source code will be mounted as a volume
+# CMD is specified in docker-compose.dev.yml
+
+EXPOSE 5173
+
